@@ -1,0 +1,22 @@
+{% extends 'CITIZEN/commen.html' %}
+{% block content %}
+
+<h3>Report for: {{ complaint.title }}</h3>
+
+<form method="post">
+    {% csrf_token %}
+
+    <div class="mb-3">
+        <label>Subject</label>
+        <input type="text" name="subject" class="form-control" minlength="3" maxlength="200" required>
+    </div>
+
+    <div class="mb-3">
+        <label>Description</label>
+        <textarea name="description" class="form-control" minlength="10" required></textarea>
+    </div>
+
+    <button type="submit" class="btn btn-danger">Submit Report</button>
+</form>
+
+{% endblock %}

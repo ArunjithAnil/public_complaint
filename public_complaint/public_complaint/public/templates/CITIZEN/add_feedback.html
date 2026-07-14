@@ -1,0 +1,28 @@
+{% extends 'CITIZEN/commen.html' %}
+{% block content %}
+
+<h3>Add Feedback for: {{ complaint.title }}</h3>
+
+<div class="card shadow-sm p-4">
+    <form method="post">
+        {% csrf_token %}
+        <input type="hidden" name="complaint_id" value="{{ complaint.id }}">
+
+        <div class="mb-3">
+            <label class="form-label">Message</label>
+            <textarea name="message" class="form-control" rows="4" placeholder="Enter your feedback here..." minlength="10" required></textarea>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Rating (1-5)</label>
+            <input type="number" name="rating" min="1" max="5" class="form-control" placeholder="Rate your experience" required>
+        </div>
+
+        <div class="mt-4">
+            <button type="submit" class="btn btn-success">Submit Feedback</button>
+            <a href="/user_view_complaints/" class="btn btn-secondary">Cancel</a>
+        </div>
+    </form>
+</div>
+
+{% endblock %}
